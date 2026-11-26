@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Importando Vue JS -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <title>Calculadora con Vue</title>
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            background: #eef2ff;
+            font-family: Arial, sans-serif;
+        }
+
+        #app {
+            width: min(90%, 480px);
+            padding: 24px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 6px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #resultado {
+            min-height: 24px;
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+
+        <h1>Mi Calculadora</h1>
+
+        <h2>Calculadora de 6 operaciones</h2>
+
+        <label for="numero1">Primer número:</label>
+        <input id="numero1" type="number" step="any" v-model.number="numero1">
+
+        <label for="numero2">Segundo número:</label>
+        <input id="numero2" type="number" step="any" v-model.number="numero2">
+
+        <div class="buttons">
+            <button type="button" @click="sumar">Sumar (+)</button>
+            <button type="button" @click="restar">Restar (-)</button>
+            <button type="button" @click="multiplicar">Multiplicar (*)</button>
+            <button type="button" @click="dividir">Dividir (/)</button>
+            <button type="button" @click="potencia">Potencia (^)</button>
+            <button type="button" @click="raiz">Raíz cuadrada (√)</button>
+            <button type="button" @click="limpiar">Limpiar</button>
+        </div>
+
+        <h2>Resultado:</h2>
+        <h3 id="resultado">{{ resultado }}</h3>
+
+    </div>
+
+    <!-- Importando el archivo main.js -->
+    <script src="main.js"></script>
+
+    <!-- Montando la aplicación Vue -->
+    <script>
+        app.mount("#app");
+    </script>
+
+</body>
+</html>
